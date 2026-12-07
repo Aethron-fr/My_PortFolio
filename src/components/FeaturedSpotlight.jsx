@@ -95,6 +95,25 @@ export default function FeaturedSpotlight() {
     }, 400);
   };
 
+  const optionButtonStyle = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textDecoration: 'none',
+    background: 'rgba(255,255,255,0.03)',
+    border: '1px solid rgba(255,255,255,0.15)',
+    borderRadius: '12px',
+    padding: '16px 24px',
+    color: 'rgba(255,255,255,0.8)',
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.65rem',
+    letterSpacing: '3px',
+    textTransform: 'uppercase',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+    backdropFilter: 'blur(10px)',
+  };
+
   return (
     <>
     <div
@@ -220,64 +239,23 @@ export default function FeaturedSpotlight() {
             target="_blank"
             rel="noopener noreferrer"
             glowColor="rgba(255,255,255,0.15)"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textDecoration: 'none',
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.15)',
-              borderRadius: '12px',
-              padding: '16px 24px',
-              color: 'rgba(255,255,255,0.8)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.65rem',
-              letterSpacing: '3px',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-              backdropFilter: 'blur(10px)',
-            }}
+            style={optionButtonStyle}
           >
             ✦ Experience
           </MagneticButton>
 
           <MagneticButton
             onClick={() => handleNavigate('/case-study/onelastsmile')}
-            glowColor="rgba(255,255,255,0.08)"
-            style={{
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '12px',
-              padding: '16px 24px',
-              color: 'rgba(255,255,255,0.4)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.6rem',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-            }}
+            glowColor="rgba(255,255,255,0.15)"
+            style={optionButtonStyle}
           >
             Case Study
           </MagneticButton>
 
           <MagneticButton
             onClick={() => handleNavigate('/journey/onelastsmile')}
-            glowColor="rgba(255,255,255,0.08)"
-            style={{
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '12px',
-              padding: '16px 24px',
-              color: 'rgba(255,255,255,0.4)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.6rem',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-            }}
+            glowColor="rgba(255,255,255,0.15)"
+            style={optionButtonStyle}
           >
             Dev Journey
           </MagneticButton>

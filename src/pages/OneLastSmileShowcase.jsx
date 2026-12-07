@@ -42,7 +42,36 @@ export default function OneLastSmileShowcase() {
         background: 'radial-gradient(circle at center top, rgba(225,48,108,0.05) 0%, transparent 60%)',
       }} />
 
-      <main style={{ maxWidth: '900px', margin: '0 auto', padding: '120px 24px', position: 'relative', zIndex: 1 }}>
+      {/* Navigation */}
+      <nav style={{
+        padding: '32px 40px',
+        position: 'relative', zIndex: 10,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+      }}>
+        <button
+          onClick={() => navigate('/')}
+          style={{
+            background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)',
+            fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '2px',
+            textTransform: 'uppercase', cursor: 'pointer', transition: 'color 0.3s'
+          }}
+          onMouseOver={e => e.target.style.color = '#fff'}
+          onMouseOut={e => e.target.style.color = 'rgba(255,255,255,0.4)'}
+        >
+          ← Back to Portfolio
+        </button>
+        <a
+          href="https://onelastsmile.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-neon-outline"
+          style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+        >
+          Launch Experience
+        </a>
+      </nav>
+
+      <main style={{ maxWidth: '900px', margin: '0 auto', padding: '80px 24px 120px', position: 'relative', zIndex: 1 }}>
         
         {/* HERO SECTION */}
         <motion.section 
