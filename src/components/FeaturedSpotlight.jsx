@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import OneLastSmileFeatures from './OneLastSmileFeatures';
 import MagneticButton from './MagneticButton';
 import MatrixText from './MatrixText';
@@ -45,85 +45,6 @@ function SegmentedCountdown({ targetDate }) {
   );
 }
 
-function ExperienceModal({ isOpen, onClose }) {
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
-          style={{
-            position: 'fixed', inset: 0, zIndex: 99999,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'rgba(6,6,10,0.85)', backdropFilter: 'blur(20px)',
-            padding: 24,
-          }}
-        >
-          {/* subtle background glow */}
-          <div style={{
-            position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(6,182,212,0.08) 0%, transparent 60%)', pointerEvents: 'none'
-          }} />
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            style={{
-              position: 'relative',
-              background: '#040406',
-              border: '1px solid rgba(255,255,255,0.06)',
-              borderRadius: 24,
-              padding: '64px 48px',
-              maxWidth: 580,
-              width: '100%',
-              textAlign: 'center',
-              boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
-              overflow: 'hidden',
-            }}
-          >
-            <button
-              onClick={onClose}
-              style={{
-                position: 'absolute', top: 24, right: 24,
-                background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)',
-                cursor: 'pointer', padding: 8, fontSize: '1.2rem',
-                transition: 'color 0.3s'
-              }}
-              onMouseEnter={e => e.currentTarget.style.color = '#fff'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}
-            >
-              ✕
-            </button>
-
-            <h2 style={{ fontSize: '2.4rem', fontWeight: 300, color: '#fff', letterSpacing: '-1px', marginBottom: 12 }}>OneLastSmile</h2>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--accent-cyber)', letterSpacing: '4px', textTransform: 'uppercase', marginBottom: 40 }}>
-              Opening on 3 January 2027
-            </div>
-
-            <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.8, fontWeight: 300, marginBottom: 48, maxWidth: 380, margin: '0 auto 48px' }}>
-              Some stories are meant to arrive at the right time.<br/><br/>
-              This one isn't ready to be opened yet.
-            </p>
-
-            <SegmentedCountdown targetDate="2027-01-03T00:00:00" />
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-
 const Segment = ({ label, value }) => (
   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
     <div style={{
@@ -150,7 +71,6 @@ export default function FeaturedSpotlight() {
   const navigate = useNavigate();
   const cardRef = useRef(null);
   const [transitioning, setTransitioning] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -177,8 +97,6 @@ export default function FeaturedSpotlight() {
 
   return (
     <>
-    <ExperienceModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
-    
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
@@ -298,9 +216,15 @@ export default function FeaturedSpotlight() {
           margin: '0 auto',
         }}>
           <MagneticButton
-            onClick={() => setModalOpen(true)}
+            href="https://onelastsmile.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
             glowColor="rgba(255,255,255,0.15)"
             style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textDecoration: 'none',
               background: 'rgba(255,255,255,0.03)',
               border: '1px solid rgba(255,255,255,0.15)',
               borderRadius: '12px',

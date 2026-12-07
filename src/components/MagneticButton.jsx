@@ -7,6 +7,7 @@ export default function MagneticButton({
   className,
   intensity = 0.1, // Drastically reduced for a subtle, premium feel
   glowColor = 'rgba(255,255,255,0.08)',
+  href,
   ...props
 }) {
   const ref = useRef(null);
@@ -39,9 +40,12 @@ export default function MagneticButton({
     if (onClick) onClick(e);
   };
 
+  const Component = href ? motion.a : motion.button;
+
   return (
-    <motion.button
+    <Component
       ref={ref}
+      href={href}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
@@ -59,6 +63,6 @@ export default function MagneticButton({
       {...props}
     >
       {children}
-    </motion.button>
+    </Component>
   );
 }
