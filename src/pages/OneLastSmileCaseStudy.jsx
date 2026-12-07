@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { EXPERIENCE_URL, useExperienceLock } from '../utils/experienceLock';
 
 const METRICS = [
   { label: 'Narrative Arcs', value: '7 Phases' },
@@ -50,6 +51,13 @@ const ARCHITECTURE = [
 
 export default function OneLastSmileCaseStudy() {
   const navigate = useNavigate();
+  const [showLockedNotice, setShowLockedNotice] = useState(false);
+  const { isUnlocked, days, hours, minutes, seconds } = useExperienceLock();
+
+  const handleLockedClick = () => {
+    setShowLockedNotice(true);
+    setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 100);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,15 +101,25 @@ export default function OneLastSmileCaseStudy() {
         >
           ← Back to Portfolio
         </button>
-        <a
-          href="https://onelastsmile.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-neon-outline"
-          style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-        >
-          Launch Experience
-        </a>
+        {isUnlocked ? (
+          <a
+            href={EXPERIENCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-neon-outline"
+            style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+          >
+            Launch Experience
+          </a>
+        ) : (
+          <button
+            onClick={handleLockedClick}
+            className="btn-neon-outline"
+            style={{ padding: '8px 20px', fontSize: '0.65rem' }}
+          >
+            Unlocks 3 Jan · 12:00 AM
+          </button>
+        )}
       </nav>
 
       <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
@@ -300,15 +318,43 @@ export default function OneLastSmileCaseStudy() {
           style={{ marginTop: '120px', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '60px' }}
         >
           <h2 style={{ fontSize: '1.8rem', fontWeight: 300, marginBottom: '24px', color: '#fff' }}>Experience the Architecture</h2>
-          <a
-            href="https://onelastsmile.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-neon-glow"
-            style={{ padding: '16px 40px', fontSize: '0.8rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-          >
-            Enter OneLastSmile
-          </a>
+          {isUnlocked ? (
+            <a
+              href={EXPERIENCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-neon-glow"
+              style={{ padding: '16px 40px', fontSize: '0.8rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+            >
+              Enter OneLastSmile
+            </a>
+          ) : showLockedNotice ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              style={{
+                background: 'rgba(225,48,108,0.05)', border: '1px solid rgba(225,48,108,0.2)',
+                borderRadius: '16px', padding: '32px', maxWidth: '600px', margin: '0 auto',
+                backdropFilter: 'blur(10px)'
+              }}
+            >
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'rgba(0,247,255,0.85)', letterSpacing: '3px', marginBottom: '14px' }}>
+                {days}D : {hours}H : {minutes}M : {seconds}S
+              </div>
+              <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.8)', fontStyle: 'italic', lineHeight: 1.8, margin: 0, fontWeight: 300 }}>
+                Why the rush? Some stories require patience.<br /><br />
+                This experience unlocks automatically on 3 January 2027 at 12:00 AM IST.
+              </p>
+            </motion.div>
+          ) : (
+            <button
+              onClick={handleLockedClick}
+              className="btn-neon-glow"
+              style={{ padding: '16px 40px', fontSize: '0.8rem' }}
+            >
+              Enter OneLastSmile
+            </button>
+          )}
         </motion.div>
 
       </main>

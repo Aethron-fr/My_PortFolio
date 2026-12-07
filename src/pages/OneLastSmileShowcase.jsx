@@ -1,35 +1,10 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { EXPERIENCE_URL, useExperienceLock } from '../utils/experienceLock';
 
 export default function OneLastSmileShowcase() {
   const navigate = useNavigate();
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
-  useEffect(() => {
-    const targetDate = new Date('2027-01-03T00:00:00').getTime();
-
-    const updateTime = () => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-
-      setTimeLeft({
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((difference % (1000 * 60)) / 1000)
-      });
-    };
-
-    updateTime();
-    const t = setInterval(updateTime, 1000);
-    return () => clearInterval(t);
-  }, []);
+  const { isUnlocked, days, hours, minutes, seconds } = useExperienceLock();
 
   return (
     <div style={{
@@ -60,15 +35,25 @@ export default function OneLastSmileShowcase() {
         >
           ← Back to Portfolio
         </button>
-        <a
-          href="https://onelastsmile.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-neon-outline"
-          style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-        >
-          Launch Experience
-        </a>
+        {isUnlocked ? (
+          <a
+            href={EXPERIENCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-neon-outline"
+            style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+          >
+            Launch Experience
+          </a>
+        ) : (
+          <a
+            href="#showcase-countdown"
+            className="btn-neon-outline"
+            style={{ padding: '8px 20px', fontSize: '0.65rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+          >
+            Unlocks 3 Jan · 12:00 AM
+          </a>
+        )}
       </nav>
 
       <main style={{ maxWidth: '900px', margin: '0 auto', padding: '80px 24px 120px', position: 'relative', zIndex: 1 }}>
@@ -84,7 +69,7 @@ export default function OneLastSmileShowcase() {
             fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '2px', textTransform: 'uppercase',
             marginBottom: '40px'
           }}>
-            Opening January 3, 2027
+            {isUnlocked ? 'Now Open — Experience Live' : 'Opening January 3, 2027 · 12:00 AM IST'}
           </div>
           
           <h1 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 300, letterSpacing: '-2px', marginBottom: '24px' }}>
@@ -98,6 +83,7 @@ export default function OneLastSmileShowcase() {
 
         {/* COUNTDOWN */}
         <motion.section 
+          id="showcase-countdown"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5, delay: 0.5 }}
           style={{ 
             display: 'flex', justifyContent: 'center', gap: 'clamp(20px, 5vw, 60px)', 
@@ -106,14 +92,14 @@ export default function OneLastSmileShowcase() {
           }}
         >
           {[
-            { label: 'Days', value: timeLeft.days },
-            { label: 'Hours', value: timeLeft.hours },
-            { label: 'Minutes', value: timeLeft.minutes },
-            { label: 'Seconds', value: timeLeft.seconds }
+            { label: 'Days', value: days },
+            { label: 'Hours', value: hours },
+            { label: 'Minutes', value: minutes },
+            { label: 'Seconds', value: seconds }
           ].map((item, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <div style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 300, fontFamily: 'var(--font-mono)', marginBottom: '10px' }}>
-                {item.value.toString().padStart(2, '0')}
+                {item.value}
               </div>
               <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '3px', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
                 {item.label}
@@ -236,7 +222,7 @@ export default function OneLastSmileShowcase() {
           <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.3)', lineHeight: 2, fontWeight: 300, fontStyle: 'italic' }}>
             This project carries more than code.<br/>
             It carries a year of thought, effort, mistakes, growth, and memories.<br/><br/>
-            It will open on January 3, 2027.
+            {isUnlocked ? 'The doors are now open.' : 'It will open on January 3, 2027 at 12:00 AM IST.'}
           </p>
         </footer>
 
